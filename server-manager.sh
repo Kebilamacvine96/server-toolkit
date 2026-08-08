@@ -172,7 +172,7 @@ do
 
 echo "========================================================================"
 echo
-echo "                    SERVER MANAGEMENT TOOL                              "
+echo "                  CLOUD SERVER MANAGEMENT TOOL                              "
 echo "========================================================================"
 echo
 echo "1. System Information"
