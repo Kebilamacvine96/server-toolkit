@@ -1,0 +1,106 @@
+#!/bin/bash
+
+system-check(){
+echo "Daily Server Report"
+echo "==================="
+echo
+echo "Current User:"
+whoami
+echo
+
+echo "Disk Usage:"
+df -h
+echo
+
+echo "Memory Usage:"
+free -h
+echo
+
+echo "Today's Date:"
+date
+}
+
+log_action(){
+echo "$(date "+%Y-%m-%d %H:%M:%S") - $1" >>  activity.log
+
+}
+
+
+RUNNING=true
+
+while [ "$RUNNING" = true ]
+do
+  clear
+
+echo "========================================================================"
+echo
+echo "                    SERVER MANAGEMENT TOOL                              "
+echo "========================================================================"
+echo
+echo "1. System Information"
+echo "2. Disk Usage"
+echo "3. Memory Usage"
+echo "4. Current User"
+echo "5. General Daily Report"
+echo "6. Exit"
+echo
+read -p "Choose an Option:" OPTION
+case $OPTION in 
+(1)
+    echo
+    uname -a
+    log_action "Viewed System Information"
+    ;;
+(2)
+    echo
+    df -h
+    log_action "View Disk Usage"
+    ;;
+(3)
+    echo
+    free -h 
+    log_action "Checked Memory usage"
+    ;;
+(4)
+   echo
+    whoami
+    log_action  "Viewed Current User"
+    ;;
+(5)
+   echo
+if [ -d "reports" ]
+  then
+    echo "Report folder already exists."
+else
+    mkdir reports
+    echo "Report folder created successfully."
+fi
+
+  system-check > reports/daily-report.txt
+   
+   log_action "Generated Daily report"
+
+  echo
+  echo "Report generated successfully!"
+  echo "Saved to:"
+  echo "reports/daily-report.txt"
+  ;;
+
+(6)
+   echo
+    echo "Goodbye!"
+    RUNNING=false
+    ;;
+ (*)
+    echo
+    echo "Invalid option"
+    ;;
+esac
+
+if [ "$RUNNING" = true ]
+  then
+      read -p "Press Enter to continue..."
+ fi
+echo
+done
+
