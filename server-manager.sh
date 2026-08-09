@@ -174,6 +174,7 @@ echo "========================================================================"
 echo
 echo "                  CLOUD SERVER MANAGEMENT TOOL                              "
 echo "========================================================================"
+echo "    Monitoring feature in development"
 echo
 echo "1. System Information"
 echo "2. Disk Usage"
