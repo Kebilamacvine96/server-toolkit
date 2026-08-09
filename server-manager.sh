@@ -172,7 +172,7 @@ do
 
 echo "========================================================================"
 echo
-echo "                  CLOUD SERVER MANAGEMENT TOOL                              "
+echo "               PRODUCTION CLOUD SERVER MANAGEMENT TOOL                              "
 echo "========================================================================"
 echo "    Monitoring feature in development"
 echo
